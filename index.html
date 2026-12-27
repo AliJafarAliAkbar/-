@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=1024, initial-scale=0.38, user-scalable=yes" />
   <title>مصمم غلاف بحث — كلية الإعلام</title>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
@@ -32,11 +32,11 @@
       flex-direction: column;
       align-items: center;
       gap: 18px;
+      min-width: 980px;
     }
 
     .panel {
-      width: 100%;
-      max-width: 960px;
+      width: 960px;
       background: var(--panel);
       border: 1px solid #d9e1e8;
       border-radius: 14px;
@@ -46,7 +46,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       margin-bottom: 12px;
     }
@@ -71,13 +71,13 @@
 
     .actions {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 8px;
       justify-content: space-between;
       align-items: center;
     }
 
-    .group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .group { display: flex; flex-wrap: nowrap; gap: 8px; }
 
     button, .upload {
       border: none;
@@ -92,6 +92,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     .upload { background: #e6eef5; color: #16202a; border: 1px solid #c5d4e2; }
@@ -99,7 +100,7 @@
     button.ghost { background: #eef2f6; color: #16202a; }
     input[type="file"] { display: none; }
 
-    /* ورقة A4 */
+    /* ورقة A4 ثابتة مثل الكمبيوتر */
     .sheet {
       width: 210mm;
       min-height: 297mm;
@@ -108,6 +109,7 @@
       box-shadow: 0 14px 36px rgba(0,0,0,0.14);
       position: relative;
       display: flex;
+      flex-shrink: 0;
     }
 
     .cover {
@@ -231,15 +233,13 @@
 
     /* حقوق الموقع فقط — لا تظهر في الطباعة ولا في حفظ الصورة */
     .site-footer {
-      width: 100%;
-      max-width: 960px;
+      width: 960px;
       margin-top: 4px;
       padding: 12px 16px;
       background: #ffffff;
       border: 1px solid #d9e1e8;
       border-radius: 12px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 10px;
@@ -291,18 +291,10 @@
     .style-20 { --accent:#2e1065; --accent2:#c026d3; --frame:#2e1065; --frame2:#f0abfc; --card-bg:#fdf4ff; --card-border:#f5d0fe; }
 
     @media print {
-      body { background: none; padding: 0; }
+      body { background: none; padding: 0; min-width: auto; }
       .panel, .site-footer { display: none; }
       .sheet { box-shadow: none; width: 210mm; height: 297mm; padding: 8mm; }
       .logo-slot { border: none; background: transparent; }
-    }
-
-    @media (max-width: 820px) {
-      .sheet { width: 100%; min-height: auto; padding: 10px; }
-      .top-bar { grid-template-columns: 1fr; justify-items: center; }
-      .rects { grid-template-columns: 1fr; }
-      .college-title { font-size: 27px; }
-      .research-title { font-size: 22px; }
     }
   </style>
 </head>
