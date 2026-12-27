@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مصمم غلاف بحث — كلية الإعلام</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg: #eef2f5;
+      --panel: #ffffff;
+      --ink: #16202a;
+      --muted: #5c6b7a;
+      --accent: #1b5e3a;
+      --accent2: #b68d40;
+      --frame: #1b5e3a;
+      --frame2: #b68d40;
+      --paper: #ffffff;
+      --card-bg: #f6f8fa;
+      --card-border: #cfd8e3;
+      --font: "Cairo", "Tahoma", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 960px;
+      background: var(--panel);
+      border: 1px solid #d9e1e8;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #263645;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #c5d1dc;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #fafbfd;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button, .upload {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #1b5e3a;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .upload { background: #e6eef5; color: #16202a; border: 1px solid #c5d4e2; }
+    button.gold { background: #b68d40; color: #fff; }
+    button.ghost { background: #eef2f6; color: #16202a; }
+    input[type="file"] { display: none; }
+
+    /* ورقة A4 */
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--paper);
+      padding: 14mm;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.14);
+      position: relative;
+      display: flex;
+    }
+
+    .cover {
+      flex: 1;
+      border: 3px solid var(--frame);
+      outline: 1.5px solid var(--frame2);
+      outline-offset: -7px;
+      padding: 14mm 12mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--paper);
+    }
+
+    .top-bar {
+      display: grid;
+      grid-template-columns: 112px 1fr 112px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-slot {
+      width: 112px;
+      height: 112px;
+      border: 1.5px dashed #b9c5d1;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      padding: 5px;
+      background: rgba(255,255,255,0.65);
+    }
+
+    .logo-slot img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .college-box { text-align: center; }
+    .college-title {
+      margin: 0;
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .dept-sub {
+      margin-top: 6px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+
+    .divider {
+      height: 3px;
+      margin: 18px 0;
+      background: linear-gradient(90deg, transparent, var(--frame2), var(--frame), var(--frame2), transparent);
+      border-radius: 99px;
+    }
+
+    .research-box {
+      text-align: center;
+      padding: 28px 18px;
+      margin: auto 0;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+    }
+
+    .research-label {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .research-title {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.5;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .rects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .rect {
+      border: 2px solid var(--frame);
+      border-radius: 10px;
+      padding: 12px 16px;
+      background: var(--card-bg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 58px;
+    }
+
+    .rect-k {
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+      font-size: 16px;
+    }
+
+    .rect-v {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    /* حقوق الموقع فقط — لا تظهر في الطباعة ولا في حفظ الصورة */
+    .site-footer {
+      width: 100%;
+      max-width: 960px;
+      margin-top: 4px;
+      padding: 12px 16px;
+      background: #ffffff;
+      border: 1px solid #d9e1e8;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #334155;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    .insta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      color: #ffffff;
+      background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+    }
+
+    .insta-badge svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* 20 ستايل جامعي */
+    .style-1  { --accent:#1b5e3a; --accent2:#b68d40; --frame:#1b5e3a; --frame2:#b68d40; --card-bg:#f4f8f5; --card-border:#c5d8cb; }
+    .style-2  { --accent:#0f2c59; --accent2:#c59b27; --frame:#0f2c59; --frame2:#c59b27; --card-bg:#f3f6fa; --card-border:#c4d1e3; }
+    .style-3  { --accent:#5c162e; --accent2:#d4af37; --frame:#5c162e; --frame2:#d4af37; --card-bg:#faf4f6; --card-border:#e3c7d0; }
+    .style-4  { --accent:#1f2937; --accent2:#4b5563; --frame:#111827; --frame2:#9ca3af; --card-bg:#f9fafb; --card-border:#d1d5db; }
+    .style-5  { --accent:#14532d; --accent2:#15803d; --frame:#14532d; --frame2:#86efac; --card-bg:#f0fdf4; --card-border:#bbf7d0; }
+    .style-6  { --accent:#1e3a8a; --accent2:#0284c7; --frame:#1e3a8a; --frame2:#7dd3fc; --card-bg:#eff6ff; --card-border:#bfdbfe; }
+    .style-7  { --accent:#78350f; --accent2:#d97706; --frame:#78350f; --frame2:#f59e0b; --card-bg:#fffbeb; --card-border:#fde68a; }
+    .style-8  { --accent:#312e81; --accent2:#6366f1; --frame:#312e81; --frame2:#a5b4fc; --card-bg:#eef2ff; --card-border:#c7d2fe; }
+    .style-9  { --accent:#134e4a; --accent2:#0d9488; --frame:#134e4a; --frame2:#5eead4; --card-bg:#f0fdfa; --card-border:#99f6e4; }
+    .style-10 { --accent:#4a1d96; --accent2:#a855f7; --frame:#4a1d96; --frame2:#d8b4fe; --card-bg:#faf5ff; --card-border:#e9d5ff; }
+    .style-11 { --accent:#7f1d1d; --accent2:#dc2626; --frame:#7f1d1d; --frame2:#fca5a5; --card-bg:#fef2f2; --card-border:#fecaca; }
+    .style-12 { --accent:#0c4a6e; --accent2:#ca8a04; --frame:#0c4a6e; --frame2:#fde047; --card-bg:#f0f9ff; --card-border:#bae6fd; }
+    .style-13 { --accent:#365314; --accent2:#65a30d; --frame:#365314; --frame2:#bef264; --card-bg:#f7fee7; --card-border:#d9f99d; }
+    .style-14 { --accent:#27272a; --accent2:#b45309; --frame:#27272a; --frame2:#d97706; --card-bg:#fafafa; --card-border:#e4e4e7; }
+    .style-15 { --accent:#1e293b; --accent2:#0f766e; --frame:#0f172a; --frame2:#14b8a6; --card-bg:#f8fafc; --card-border:#cbd5e1; }
+    .style-16 { --accent:#431407; --accent2:#ea580c; --frame:#431407; --frame2:#fdba74; --card-bg:#fff7ed; --card-border:#fed7aa; }
+    .style-17 { --accent:#172554; --accent2:#eab308; --frame:#172554; --frame2:#facc15; --card-bg:#f8fafc; --card-border:#cbd5e1; }
+    .style-18 { --accent:#3f3f46; --accent2:#71717a; --frame:#18181b; --frame2:#a1a1aa; --card-bg:#f4f4f5; --card-border:#d4d4d8; }
+    .style-19 { --accent:#064e3b; --accent2:#d97706; --frame:#064e3b; --frame2:#fbbf24; --card-bg:#ecfdf5; --card-border:#a7f3d0; }
+    .style-20 { --accent:#2e1065; --accent2:#c026d3; --frame:#2e1065; --frame2:#f0abfc; --card-bg:#fdf4ff; --card-border:#f5d0fe; }
+
+    @media print {
+      body { background: none; padding: 0; }
+      .panel, .site-footer { display: none; }
+      .sheet { box-shadow: none; width: 210mm; height: 297mm; padding: 8mm; }
+      .logo-slot { border: none; background: transparent; }
+    }
+
+    @media (max-width: 820px) {
+      .sheet { width: 100%; min-height: auto; padding: 10px; }
+      .top-bar { grid-template-columns: 1fr; justify-items: center; }
+      .rects { grid-template-columns: 1fr; }
+      .college-title { font-size: 27px; }
+      .research-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div class="grid">
+      <div class="field">
+        <label>النص القابل للتغيير تحت كلية الإعلام</label>
+        <input id="inDept" type="text" value="علاقات عامة" />
+      </div>
+      <div class="field">
+        <label>عنوان البحث</label>
+        <input id="inTitle" type="text" value="التربية الإعلامية الرقمية: أهميتها، فوائدها، وأهدافها" />
+      </div>
+      <div class="field">
+        <label>ستايل الجامعة (20 ستايل)</label>
+        <select id="inStyle"></select>
+      </div>
+      <div class="field">
+        <label>اسم الطالب</label>
+        <input id="inStudent" type="text" placeholder="اكتب اسم الطالب" />
+      </div>
+      <div class="field">
+        <label>المادة</label>
+        <input id="inSubject" type="text" placeholder="اكتب المادة" />
+      </div>
+      <div class="field">
+        <label>الدراسة</label>
+        <input id="inStudy" type="text" value="صباحي" />
+      </div>
+      <div class="field">
+        <label>القسم</label>
+        <input id="inDeptRect" type="text" value="علاقات عامة" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <div class="group">
+        <label class="upload">شعار الجامعة (يمين)<input id="fileUni" type="file" accept="image/*" /></label>
+        <label class="upload">شعار الكلية (يسار)<input id="fileCollege" type="file" accept="image/*" /></label>
+      </div>
+      <div class="group">
+        <button class="gold" id="btnPng" type="button">حفظ كصورة (PNG)</button>
+        <button class="ghost" onclick="window.print()" type="button">طباعة / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet style-1" id="sheet">
+    <div class="cover" id="cover">
+      <div class="top-bar">
+        <div class="logo-slot" id="boxUni">شعار الجامعة</div>
+        <div class="college-box">
+          <h1 class="college-title">كلية الإعلام</h1>
+          <div class="dept-sub" id="outDept">علاقات عامة</div>
+        </div>
+        <div class="logo-slot" id="boxCollege">شعار الكلية</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="research-box">
+        <div class="research-label">عنوان البحث</div>
+        <div class="research-title" id="outTitle">التربية الإعلامية الرقمية: أهميتها، فوائدها، وأهدافها</div>
+      </div>
+
+      <div class="rects">
+        <div class="rect"><span class="rect-k">اسم الطالب:</span><span class="rect-v" id="outStudent"></span></div>
+        <div class="rect"><span class="rect-k">المادة:</span><span class="rect-v" id="outSubject"></span></div>
+        <div class="rect"><span class="rect-k">الدراسة:</span><span class="rect-v" id="outStudy">صباحي</span></div>
+        <div class="rect"><span class="rect-k">القسم:</span><span class="rect-v" id="outDeptRect">علاقات عامة</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" data-html2canvas-ignore="true">
+    <span>© 2026 جميع الحقوق محفوظة — إعداد: <strong>علي جعفر علي أكبر</strong></span>
+    <a
+      class="insta-badge"
+      href="https://www.instagram.com/aliibeenn?cnvx=cjNmaDN3dWZyZXB2"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.93 1.35a1.13 1.13 0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z" />
+      </svg>
+      <span>@aliibeenn</span>
+    </a>
+  </footer>
+
+  <script>
+    const names = [
+      "1. أخضر زمردي وذهبي", "2. أزرق ملكي وذهبي", "3. عنابي جامعي", "4. كلاسيكي رمادي داكن",
+      "5. أخضر أكاديمي", "6. أزرق سماوي رسمي", "7. كهرماني تراثي", "8. نيلي حديث",
+      "9. تركوازي بحثي", "10. بنفسجي جامعي", "11. أحمر قاني", "12. أزرق داكن وذهبي",
+      "13. زيتوني معاصر", "14. فحمي ونحاسي", "15. كحلي وتيل", "16. برتقالي محروق",
+      "17. بحري وذهبي ساطع", "18. رمادي معدني", "19. زمردي وذهبي دافئ", "20. أرجواني أكاديمي"
+    ];
+
+    const sel = document.getElementById("inStyle");
+    const sheet = document.getElementById("sheet");
+    names.forEach((label, i) => {
+      const opt = document.createElement("option");
+      opt.value = `style-${i + 1}`;
+      opt.textContent = label;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener("change", () => {
+      sheet.className = `sheet ${sel.value}`;
+    });
+
+    const link = (inId, outId) => {
+      const inp = document.getElementById(inId);
+      const out = document.getElementById(outId);
+      const sync = () => { out.textContent = inp.value; };
+      inp.addEventListener("input", sync);
+      sync();
+    };
+
+    link("inDept", "outDept");
+    link("inTitle", "outTitle");
+    link("inStudent", "outStudent");
+    link("inSubject", "outSubject");
+    link("inStudy", "outStudy");
+    link("inDeptRect", "outDeptRect");
+
+    const loadImg = (fileId, boxId) => {
+      document.getElementById(fileId).addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          document.getElementById(boxId).innerHTML = `<img src="${r.result}" alt="logo" />`;
+        };
+        r.readAsDataURL(f);
+      });
+    };
+    loadImg("fileUni", "boxUni");
+    loadImg("fileCollege", "boxCollege");
+
+    document.getElementById("btnPng").addEventListener("click", async () => {
+      const slots = document.querySelectorAll(".logo-slot");
+      slots.forEach(s => s.style.border = "none");
+      try {
+        if (typeof html2canvas !== "function") {
+          window.print();
+          return;
+        }
+        const canvas = await html2canvas(sheet, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          ignoreElements: (el) => el.classList && el.classList.contains("site-footer")
+        });
+        const a = document.createElement("a");
+        a.download = "غلاف-البحث.png";
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      } finally {
+        slots.forEach(s => s.style.border = "");
+      }
+    });
+  </script>
+</body>
+</html>
