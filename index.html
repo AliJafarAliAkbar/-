@@ -160,12 +160,14 @@
       font-weight: 900;
       color: var(--accent);
       line-height: 1.2;
+      word-break: break-word;
     }
     .dept-sub {
       margin-top: 6px;
       font-size: 20px;
       font-weight: 700;
       color: var(--accent2);
+      word-break: break-word;
     }
 
     .divider {
@@ -302,7 +304,11 @@
   <div class="panel">
     <div class="grid">
       <div class="field">
-        <label>النص القابل للتغيير تحت كلية الإعلام</label>
+        <label>اسم الكلية (قابل للتغيير)</label>
+        <input id="inCollege" type="text" value="كلية الإعلام" />
+      </div>
+      <div class="field">
+        <label>النص القابل للتغيير تحت الكلية</label>
         <input id="inDept" type="text" value="علاقات عامة" />
       </div>
       <div class="field">
@@ -348,7 +354,7 @@
       <div class="top-bar">
         <div class="logo-slot" id="boxUni">شعار الجامعة</div>
         <div class="college-box">
-          <h1 class="college-title">كلية الإعلام</h1>
+          <h1 class="college-title" id="outCollege">كلية الإعلام</h1>
           <div class="dept-sub" id="outDept">علاقات عامة</div>
         </div>
         <div class="logo-slot" id="boxCollege">شعار الكلية</div>
@@ -414,6 +420,7 @@
       sync();
     };
 
+    link("inCollege", "outCollege");
     link("inDept", "outDept");
     link("inTitle", "outTitle");
     link("inStudent", "outStudent");
