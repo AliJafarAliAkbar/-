@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b32">
+  <meta name="description" content="حاسبة النجاح والفاينل من محور الطالب. احسب الدرجة المطلوبة في الامتحان النهائي وفق توزيع درجات مادتك.">
+  <title>حاسبة النجاح والفاينل | محور الطالب</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="العودة إلى محور الطالب"><span class="brand-mark">م</span><span>محور الطالب</span></a>
+    <a class="back-link" href="../../">العودة للرئيسية</a>
+  </header>
+  <main class="page">
+    <section class="intro">
+      <span class="eyebrow">الأداة رقم 01</span>
+      <h1>حاسبة النجاح والفاينل</h1>
+      <p>أدخل درجات أعمال السنة وتوزيع درجات الامتحان النهائي، واعرف شكد تحتاج حتى تنجح أو تحقق الدرجة اللي تطمح إلها.</p>
+    </section>
+
+    <section class="calculator" aria-labelledby="form-title">
+      <div class="section-title">
+        <div><h2 id="form-title">بيانات المادة</h2><p>اكتب الدرجات حسب توزيع مادتك الفعلي.</p></div>
+        <span class="private-note">الحساب يتم داخل جهازك</span>
+      </div>
+      <form id="grade-form" novalidate>
+        <div class="fields">
+          <label class="field">
+            <span>درجة أعمال السنة التي حصلت عليها</span>
+            <input id="course-earned" name="courseEarned" type="number" min="0" step="any" inputmode="decimal" placeholder="مثلاً: 25" required>
+            <small>الدرجة التي حصلت عليها فعلياً.</small>
+          </label>
+          <label class="field">
+            <span>الدرجة الكلية لأعمال السنة</span>
+            <input id="course-max" name="courseMax" type="number" min="0.01" step="any" inputmode="decimal" value="40" required>
+            <small>أعلى درجة مخصصة لأعمال السنة.</small>
+          </label>
+          <label class="field">
+            <span>الدرجة الكلية للفاينل</span>
+            <input id="final-max" name="finalMax" type="number" min="0.01" step="any" inputmode="decimal" value="60" required>
+            <small>أعلى درجة ممكن تحصل عليها بالفاينل.</small>
+          </label>
+          <label class="field">
+            <span>درجة النجاح المطلوبة للمادة</span>
+            <input id="pass-mark" name="passMark" type="number" min="0" step="any" inputmode="decimal" value="50" required>
+            <small>الدرجة النهائية المطلوبة للنجاح، ويمكن تغييرها.</small>
+          </label>
+          <label class="field field-wide">
+            <span>الدرجة النهائية التي تطمح إليها (اختياري)</span>
+            <input id="target-mark" name="targetMark" type="number" min="0" step="any" inputmode="decimal" placeholder="مثلاً: 70">
+            <small>اتركها فارغة إذا تريد حساب النجاح فقط.</small>
+          </label>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">احسب الدرجة المطلوبة</button>
+          <button class="secondary" type="reset" id="reset-button">مسح البيانات</button>
+        </div>
+        <p class="error" id="form-error" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="results" id="results" aria-live="polite" hidden>
+      <div class="results-head"><div><span class="eyebrow">نتيجة الحساب</span><h2>هذه الدرجات التي تحتاجها</h2></div></div>
+      <div class="result-grid">
+        <article class="result-card main-result"><span>حتى تنجح بالمادة تحتاج</span><strong id="pass-needed">—</strong><small id="pass-detail"></small></article>
+        <article class="result-card"><span>أعلى مجموع ممكن تحققه</span><strong id="max-total">—</strong><small>أعمال السنة + الدرجة الكاملة للفاينل</small></article>
+        <article class="result-card" id="target-card"><span>للوصول إلى هدفك تحتاج</span><strong id="target-needed">—</strong><small id="target-detail"></small></article>
+      </div>
+      <p class="result-message" id="result-message"></p>
+      <p class="disclaimer">تنبيه: هذه الحاسبة تعتمد على الأرقام التي تدخلها. تأكد من توزيع الدرجات ودرجة النجاح المعتمدة في قسمك ومادتك.</p>
+    </section>
+
+    <section class="guide">
+      <h2>شلون تستخدم الحاسبة؟</h2>
+      <ol>
+        <li>اكتب درجتك الحالية بأعمال السنة.</li>
+        <li>اكتب الدرجة الكلية لأعمال السنة والفاينل.</li>
+        <li>حدد درجة النجاح المطلوبة، أو غيّرها حسب نظام مادتك.</li>
+        <li>اضغط «احسب الدرجة المطلوبة» حتى تظهر النتيجة.</li>
+      </ol>
+    </section>
+  </main>
+  <footer>© 2026 محور الطالب — أدواتك الجامعية من الغلاف إلى التخرج</footer>
+</body>
+</html>
