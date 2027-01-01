@@ -6,19 +6,11 @@
 
 ## الأدوات المتاحة
 
-- **مصمم غلاف البحث الجامعي:** تخصيص بيانات الغلاف والشعارات، ثم التصدير إلى PNG أو الطباعة / PDF. [فتح الأداة](tools/cover-designer.html)
-- **حاسبة النجاح والفاينل:** حساب الدرجة المطلوبة في الامتحان النهائي. [فتح الأداة](tools/hasbat-alnajah-walfinal/)
-- **جدول دراسي ذكي:** ترتيب المحاضرات والمواعيد الأسبوعية. [فتح الأداة](tools/jadwal-derasi/)
-- **عداد الامتحانات:** معرفة الوقت المتبقي لكل امتحان. [فتح الأداة](tools/adad-alemtihanat/)
-- **منسّق البحوث والمراجع:** تنسيق المراجع بصيغة APA أو IEEE. [فتح الأداة](tools/munassiq-albuhuth/)
-
-## بنية المشروع
-
-- `index.html` — الصفحة الرئيسية
-- `tools/cover-designer.html` — مصمم غلاف البحث (محفوظ)
-- `tools/hasbat-alnajah-walfinal/` — حاسبة النجاح والفاينل
-- `tools/jadwal-derasi/` — جدول دراسي ذكي
-- `tools/adad-alemtihanat/` — عداد الامتحانات
-- `tools/munassiq-albuhuth/` — منسّق البحوث والمراجع
+1. **مصمم غلاف البحث الجامعي** — [فتح](tools/cover-designer.html)
+2. **حاسبة النجاح والفاينل** — [فتح](tools/hasbat-alnajah-walfinal/)
+3. **جدول دراسي ذكي** — [فتح](tools/jadwal-derasi/)
+4. **عداد الامتحانات** — [فتح](tools/adad-alemtihanat/)
+5. **منسّق البحوث والمراجع** — [فتح](tools/munassiq-albuhuth/)
+6. **منشئ السيرة الذاتية** — [فتح](tools/munshi-alsira/)
 
 © 2026 محور الطالب.
