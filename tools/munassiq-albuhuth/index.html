@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b32">
+  <meta name="description" content="منسّق البحوث والمراجع من محور الطالب. رتّب مراجعك بصيغة APA أو IEEE بسهولة.">
+  <title>منسّق البحوث والمراجع | محور الطالب</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="العودة إلى محور الطالب">
+      <span class="brand-mark">م</span>
+      <span>محور الطالب</span>
+    </a>
+    <a class="back-link" href="../../">العودة للرئيسية</a>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <span class="eyebrow">الأداة رقم 04</span>
+      <h1>منسّق البحوث والمراجع</h1>
+      <p>أدخل بيانات المصدر، واحصل على مرجع منسّق جاهز للنسخ بصيغة APA أو IEEE.</p>
+    </section>
+
+    <section class="add-panel">
+      <div class="section-title">
+        <div>
+          <h2>بيانات المصدر</h2>
+          <p>املأ الحقول حسب نوع المصدر.</p>
+        </div>
+        <div class="style-toggle">
+          <button type="button" class="style-btn active" data-style="apa" id="btn-apa">APA</button>
+          <button type="button" class="style-btn" data-style="ieee" id="btn-ieee">IEEE</button>
+        </div>
+      </div>
+
+      <form id="cite-form">
+        <div class="fields">
+          <label class="field">
+            <span>نوع المصدر</span>
+            <select id="source-type">
+              <option value="book">كتاب</option>
+              <option value="article">مقال / بحث علمي</option>
+              <option value="website">موقع إلكتروني</option>
+              <option value="thesis">رسالة / أطروحة</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>اسم المؤلف</span>
+            <input id="author" type="text" placeholder="مثلاً: أحمد محمد علي" maxlength="80">
+          </label>
+          <label class="field field-wide">
+            <span>عنوان المصدر</span>
+            <input id="title" type="text" placeholder="عنوان الكتاب أو المقال" required maxlength="150">
+          </label>
+          <label class="field">
+            <span>سنة النشر</span>
+            <input id="year" type="text" placeholder="2024" maxlength="4">
+          </label>
+          <label class="field">
+            <span>الناشر / المجلة / الموقع</span>
+            <input id="publisher" type="text" placeholder="اسم الناشر أو المجلة" maxlength="100">
+          </label>
+          <label class="field field-wide" id="url-field">
+            <span>الرابط (إن وجد)</span>
+            <input id="url" type="url" placeholder="https://..." maxlength="200">
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="primary" type="submit">إنشاء المرجع</button>
+          <button class="secondary" type="reset">مسح الحقول</button>
+        </div>
+        <p class="error" id="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="result-panel" id="result-panel" hidden>
+      <div class="section-title">
+        <div>
+          <h2>المرجع المنسّق</h2>
+          <p id="result-style-label">بصيغة APA</p>
+        </div>
+        <button class="secondary" type="button" id="copy-btn">نسخ المرجع</button>
+      </div>
+      <div class="citation-box" id="citation-output"></div>
+      <p class="copy-msg" id="copy-msg" hidden>تم النسخ ✓</p>
+    </section>
+
+    <section class="tips-panel">
+      <h2>ملاحظات سريعة</h2>
+      <ul>
+        <li><strong>APA:</strong> شائعة في العلوم الاجتماعية والتربوية.</li>
+        <li><strong>IEEE:</strong> شائعة في الهندسة وعلوم الحاسوب.</li>
+        <li>تأكد من بيانات المصدر قبل النسخ إلى بحثك.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 جميع الحقوق محفوظة — إعداد: <strong>علي جعفر علي أكبر</strong></span>
+    <a class="insta-badge" href="https://www.instagram.com/aliibeenn?cnvx=cjNmaDN3dWZyZXB2" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.93 1.35a1.13 1.13 0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/>
+      </svg>
+      <span>@aliibeenn</span>
+    </a>
+  </footer>
+</body>
+</html>
