@@ -18,7 +18,7 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       return raw ? JSON.parse(raw) : [];
-    } catch {
+    } catch (e) {
       return [];
     }
   }
@@ -28,12 +28,16 @@
   }
 
   function timeToMinutes(t) {
-    const [h, m] = t.split(":").map(Number);
-    return h * 60 + m;
+    const parts = t.split(":");
+    return Number(parts[0]) * 60 + Number(parts[1]);
   }
 
-  function formatTime(t) {
-    return t; // already HH:MM
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """);
   }
 
   function render() {
@@ -48,42 +52,58 @@
     emptyState.hidden = true;
     countEl.textContent = lessons.length + " محاضرة مسجلة";
 
-    // Group by day
     const byDay = {};
-    DAYS.forEach((_, i) => { byDay[i] = []; });
-    lessons.forEach((lesson, idx) => {
-      byDay[lesson.day].push({ ...lesson, idx });
+    for (let i = 0; i < 7; i++) {
+      byDay[i] = [];
+    }
+
+    lessons.forEach(function (lesson, idx) {
+      byDay[lesson.day].push({
+        name: lesson.name,
+        day: lesson.day,
+        from: lesson.from,
+        to: lesson.to,
+        note: lesson.note,
+        idx: idx
+      });
     });
 
-    DAYS.forEach((dayName, dayIndex) => {
+    DAYS.forEach(function (dayName, dayIndex) {
       const dayLessons = byDay[dayIndex];
       if (dayLessons.length === 0) return;
 
-      // Sort by time
-      dayLessons.sort((a, b) => timeToMinutes(a.from) - timeToMinutes(b.from));
+      dayLessons.sort(function (a, b) {
+        return timeToMinutes(a.from) - timeToMinutes(b.from);
+      });
 
       const card = document.createElement("div");
       card.className = "day-card";
 
       const header = document.createElement("div");
       header.className = "day-header";
-      header.innerHTML = `<span>${dayName}</span><span>${dayLessons.length} محاضرة</span>`;
+      header.innerHTML = "<span>" + dayName + "</span><span>" + dayLessons.length + " محاضرة</span>";
       card.appendChild(header);
 
       const body = document.createElement("div");
       body.className = "day-body";
 
-      dayLessons.forEach(lesson => {
+      dayLessons.forEach(function (lesson) {
         const item = document.createElement("div");
         item.className = "lesson";
-        item.innerHTML = `
-          <div class="lesson-info">
-            <div class="lesson-name">${escapeHtml(lesson.name)}</div>
-            <div class="lesson-time">${formatTime(lesson.from)} – ${formatTime(lesson.to)}</div>
-            ${lesson.note ? `<div class="lesson-note">${escapeHtml(lesson.note)}</div>` : ""}
-          </div>
-          <button class="lesson-delete" type="button" data-idx="${lesson.idx}" title="حذف" aria-label="حذف المحاضرة">×</button>
-        `;
+
+        let noteHtml = "";
+        if (lesson.note) {
+          noteHtml = "<div class=\"lesson-note\">" + escapeHtml(lesson.note) + "</div>";
+        }
+
+        item.innerHTML =
+          "<div class=\"lesson-info\">" +
+            "<div class=\"lesson-name\">" + escapeHtml(lesson.name) + "</div>" +
+            "<div class=\"lesson-time\">" + lesson.from + " – " + lesson.to + "</div>" +
+            noteHtml +
+          "</div>" +
+          "<button class=\"lesson-delete\" type=\"button\" data-idx=\"" + lesson.idx + "\" title=\"حذف\" aria-label=\"حذف المحاضرة\">×</button>";
+
         body.appendChild(item);
       });
 
@@ -91,10 +111,9 @@
       grid.appendChild(card);
     });
 
-    // Delete handlers
-    grid.querySelectorAll(".lesson-delete").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.idx);
+    grid.querySelectorAll(".lesson-delete").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const idx = Number(btn.getAttribute("data-idx"));
         lessons.splice(idx, 1);
         saveLessons();
         render();
@@ -102,15 +121,7 @@
     });
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&")
-      .replace(/</g, "<")
-      .replace(/>/g, ">")
-      .replace(/"/g, """);
-  }
-
-  form.addEventListener("submit", e => {
+  form.addEventListener("submit", function (e) {
     e.preventDefault();
     errorEl.textContent = "";
 
@@ -131,11 +142,11 @@
     }
 
     lessons.push({
-      name,
+      name: name,
       day: Number(day),
-      from,
-      to,
-      note
+      from: from,
+      to: to,
+      note: note
     });
 
     saveLessons();
@@ -143,7 +154,7 @@
     render();
   });
 
-  clearBtn.addEventListener("click", () => {
+  clearBtn.addEventListener("click", function () {
     if (lessons.length === 0) return;
     if (confirm("هل أنت متأكد من مسح كل المحاضرات؟")) {
       lessons = [];
@@ -152,10 +163,9 @@
     }
   });
 
-  printBtn.addEventListener("click", () => {
+  printBtn.addEventListener("click", function () {
     window.print();
   });
 
-  // Initial render
   render();
 })();
