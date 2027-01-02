@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b32">
+  <meta name="description" content="حاسبة المعدل التراكمي من محور الطالب. احسب معدلك من درجات المواد.">
+  <title>حاسبة المعدل التراكمي | محور الطالب</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../" aria-label="العودة إلى محور الطالب">
+      <span class="brand-mark">م</span>
+      <span>محور الطالب</span>
+    </a>
+    <a class="back-link" href="../../">العودة للرئيسية</a>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <span class="eyebrow">الأداة رقم 05</span>
+      <h1>حاسبة المعدل التراكمي</h1>
+      <p>أضف موادك ودرجاتها وعدد وحداتها، واحسب المعدل فوراً. البيانات تُحفظ على جهازك.</p>
+    </section>
+
+    <section class="add-panel">
+      <div class="section-title">
+        <div>
+          <h2>إضافة مادة</h2>
+          <p>اكتب اسم المادة والدرجة وعدد الوحدات.</p>
+        </div>
+      </div>
+
+      <form id="add-form">
+        <div class="fields">
+          <label class="field field-wide">
+            <span>اسم المادة</span>
+            <input id="course-name" type="text" placeholder="مثلاً: تربية إعلامية" required maxlength="50">
+          </label>
+          <label class="field">
+            <span>الدرجة (من 100)</span>
+            <input id="course-grade" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="مثلاً: 78" required>
+          </label>
+          <label class="field">
+            <span>عدد الوحدات</span>
+            <input id="course-units" type="number" min="1" max="10" step="1" inputmode="numeric" value="3" required>
+          </label>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">إضافة المادة</button>
+          <button class="secondary" type="button" id="clear-all">مسح الكل</button>
+        </div>
+        <p class="error" id="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="result-panel" id="result-panel" hidden>
+      <div class="gpa-box">
+        <div class="gpa-item">
+          <span>المعدل</span>
+          <strong id="gpa-value">—</strong>
+        </div>
+        <div class="gpa-item">
+          <span>مجموع الوحدات</span>
+          <strong id="units-value">—</strong>
+        </div>
+        <div class="gpa-item">
+          <span>عدد المواد</span>
+          <strong id="courses-value">—</strong>
+        </div>
+      </div>
+      <p class="gpa-note" id="gpa-note"></p>
+    </section>
+
+    <section class="list-panel">
+      <div class="section-title">
+        <div>
+          <h2>المواد المسجلة</h2>
+          <p id="list-count">لا توجد مواد بعد.</p>
+        </div>
+      </div>
+      <div id="course-list" class="course-list"></div>
+      <div class="empty-state" id="empty-state">
+        <p>ما أضفت أي مادة لحد الآن.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 جميع الحقوق محفوظة — إعداد: <strong>علي جعفر علي أكبر</strong></span>
+    <a class="insta-badge" href="https://www.instagram.com/aliibeenn?cnvx=cjNmaDN3dWZyZXB2" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.93 1.35a1.13 1.13 0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/></svg>
+      <span>@aliibeenn</span>
+    </a>
+  </footer>
+</body>
+</html>
