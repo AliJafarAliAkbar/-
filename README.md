@@ -11,5 +11,6 @@
 3. **جدول دراسي ذكي** — [فتح](tools/jadwal-derasi/)
 4. **عداد الامتحانات** — [فتح](tools/adad-alemtihanat/)
 5. **منسّق البحوث والمراجع** — [فتح](tools/munassiq-albuhuth/)
+6. **حاسبة المعدل التراكمي** — [فتح](tools/hasbat-almuadal/)
 
 © 2026 محور الطالب.
