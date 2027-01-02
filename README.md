@@ -11,6 +11,5 @@
 3. **جدول دراسي ذكي** — [فتح](tools/jadwal-derasi/)
 4. **عداد الامتحانات** — [فتح](tools/adad-alemtihanat/)
 5. **منسّق البحوث والمراجع** — [فتح](tools/munassiq-albuhuth/)
-6. **منشئ السيرة الذاتية** — [فتح](tools/munshi-alsira/)
 
 © 2026 محور الطالب.
